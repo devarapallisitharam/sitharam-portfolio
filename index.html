@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devarapalli Sitharam — React Frontend Developer</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #12121a;
+      --bg3: #1a1a26;
+      --border: rgba(120, 80, 255, 0.15);
+      --accent: #7c3aed;
+      --accent2: #a78bfa;
+      --accent3: #c4b5fd;
+      --text: #f1f0f7;
+      --muted: #8b8aa0;
+      --card: #14141e;
+      --glow: rgba(124, 58, 237, 0.3);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8f7ff;
+      --bg2: #ededfa;
+      --bg3: #e2e1f5;
+      --border: rgba(120, 80, 255, 0.2);
+      --accent: #6d28d9;
+      --accent2: #7c3aed;
+      --accent3: #5b21b6;
+      --text: #1a1a2e;
+      --muted: #6b6a85;
+      --card: #ffffff;
+      --glow: rgba(109, 40, 217, 0.15);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+
+    [data-theme="light"] nav {
+      background: rgba(248, 247, 255, 0.85);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      background: linear-gradient(135deg, #a78bfa, #e879f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent2);
+    }
+
+    #theme-toggle {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    #theme-toggle:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--glow);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 5% 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 40%, rgba(124, 58, 237, 0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 70%, rgba(232, 121, 249, 0.08) 0%, transparent 60%);
+    }
+
+    .hero-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      min-height: 100vh;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-image {
+      flex: 0 0 500px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image img {
+      width: 450px;
+      height: 450px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(124, 58, 237, 0.12);
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      color: var(--accent2);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(1.3)
+      }
+    }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-name .gradient {
+      background: linear-gradient(135deg, #a78bfa 0%, #e879f9 50%, #fb923c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-title {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title strong {
+      color: var(--accent2);
+      font-weight: 600;
+    }
+
+    .hero-about {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #9333ea);
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.75rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 24px rgba(124, 58, 237, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(124, 58, 237, 0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent2);
+      border: 1px solid rgba(124, 58, 237, 0.4);
+      padding: 0.75rem 1.75rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent2);
+      background: rgba(124, 58, 237, 0.08);
+    }
+
+    .hero-social {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .social-link:hover {
+      color: var(--accent2);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 5rem 5%;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .section-divider {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      border-radius: 2px;
+      margin-bottom: 3rem;
+    }
+
+    #skills {
+      background: var(--bg2);
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .skill-chip {
+      padding: 0.45rem 1rem;
+      border-radius: 6px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .skill-chip:hover {
+      border-color: var(--accent2);
+      color: var(--accent2);
+      transform: translateY(-1px);
+    }
+
+    .skill-chip.highlight {
+      background: rgba(124, 58, 237, 0.1);
+      border-color: rgba(124, 58, 237, 0.35);
+      color: var(--accent2);
+    }
+
+    .timeline {
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+
+    .timeline-item {
+      padding-left: 56px;
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 12px;
+      top: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 12px rgba(124, 58, 237, 0.5);
+    }
+
+    .timeline-role {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .timeline-company {
+      color: var(--accent2);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .timeline-duration {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-achievements {
+      list-style: none;
+    }
+
+    .timeline-achievements li {
+      padding: 0.3rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .timeline-achievements li::before {
+      content: '→';
+      color: var(--accent2);
+      flex-shrink: 0;
+    }
+
+    #projects {
+      background: var(--bg2);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), #e879f9);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .project-card:hover {
+      border-color: rgba(124, 58, 237, 0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .project-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .project-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .project-tag {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      background: rgba(124, 58, 237, 0.1);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      color: var(--accent2);
+      border-radius: 4px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.8rem;
+      color: var(--accent2);
+      text-decoration: none;
+      margin-top: 0.75rem;
+      font-weight: 500;
+      transition: gap 0.2s;
+    }
+
+    .project-link:hover {
+      gap: 0.6rem;
+    }
+
+    .edu-cards {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+
+    .edu-card:hover {
+      border-color: rgba(124, 58, 237, 0.4);
+    }
+
+    .edu-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(124, 58, 237, 0.12);
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .edu-degree {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .edu-school {
+      color: var(--accent2);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .edu-year {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 0.2rem;
+    }
+
+    #contact {
+      text-align: center;
+    }
+
+    .contact-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-desc {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.5rem;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.2s;
+      font-size: 0.9rem;
+    }
+
+    .contact-card:hover {
+      border-color: var(--accent2);
+      transform: translateY(-2px);
+      color: var(--accent2);
+    }
+
+    footer {
+      padding: 2rem 5%;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s;
+    }
+
+    .loader-text {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, #a78bfa, #e879f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: flicker 1.2s infinite;
+    }
+
+    @keyframes flicker {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.4
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg2);
+        padding: 1.5rem 5%;
+        border-bottom: 1px solid var(--border);
+        gap: 1rem;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .timeline::before {
+        display: none;
+      }
+
+      .timeline-item {
+        padding-left: 0;
+      }
+
+      .timeline-dot {
+        display: none;
+      }
+
+      section {
+        padding: 3.5rem 5%;
+      }
+
+      .hero-container {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 40px;
+      }
+
+      .hero-image img {
+        width: 250px;
+        height: 250px;
+      }
+
+      .hero-image {
+        flex: 0;
+      }
+
+      .hero-name {
+        font-size: 28px;
+        line-height: 1.1;
+        text-align: center;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero-cta {
+        justify-content: center;
+      }
+
+      .hero-social {
+        justify-content: center;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="loader"><span class="loader-text">DSR</span></div>
+
+  <nav>
+    <a href="#hero" class="nav-logo">DSR</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><button id="theme-toggle" aria-label="Toggle theme">🌙</button></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">Available for opportunities</div>
+        <h1 class="hero-name">
+          <span class="gradient">Devarapalli</span><br>Sitharam
+        </h1>
+        <p class="hero-title"><strong>React Frontend Developer</strong> · London, UK</p>
+        <p class="hero-about">
+          Frontend Developer with hands-on experience building responsive and user-friendly websites for clients across
+          multiple industries. Skilled in React.js, JavaScript, HTML, CSS, Bootstrap, REST APIs, and AWS deployment.
+          Passionate about creating modern web experiences that combine clean design, performance, and functionality
+          while
+          delivering business-focused solutions.
+        </p>
+      </div>
+      <div class="hero-image">
+        <img src="./img/sitharam-portfolio-pic.jpeg" alt="Devarapalli Sitharam">
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="reveal">
+      <div class="section-label">What I Work With</div>
+      <h2 class="section-title">Skills &amp; Technologies</h2>
+      <div class="section-divider"></div>
+      <div class="skills-grid">
+        <span class="skill-chip highlight">React.js</span>
+        <span class="skill-chip highlight">JavaScript (ES6+)</span>
+        <span class="skill-chip">HTML5</span>
+        <span class="skill-chip">CSS3</span>
+        <span class="skill-chip">Bootstrap</span>
+        <span class="skill-chip">Responsive Design</span>
+        <span class="skill-chip">AWS</span>
+        <span class="skill-chip">Canva</span>
+        <span class="skill-chip">Git &amp; GitHub</span>
+        <span class="skill-chip">REST APIs</span>
+        <span class="skill-chip">Cybersecurity (Learning)</span>
+        <span class="skill-chip">UI/UX Principles</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="reveal">
+      <div class="section-label">Work History</div>
+      <h2 class="section-title">Experience</h2>
+      <div class="section-divider"></div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+
+          <div class="timeline-role">Junior Software Engineer</div>
+
+          <div class="timeline-company">Digisphere Technologies Pvt. Ltd.</div>
+
+          <div class="timeline-duration">📅 February 2024 — March 2026</div>
+
+          <ul class="timeline-achievements">
+            <li>Developed and maintained responsive, user-friendly web applications using React.js, JavaScript, HTML,
+              CSS, and Bootstrap.</li>
+
+            <li>Collaborated with cross-functional teams to deliver scalable business solutions and enhance user
+              experience across multiple client projects.</li>
+
+            <li>Integrated REST APIs and implemented dynamic frontend features to improve application functionality and
+              performance.</li>
+
+            <li>Participated in application deployment and maintenance activities using AWS cloud services.</li>
+
+            <li>Optimized website performance, responsiveness, and accessibility to ensure seamless user experiences
+              across devices.</li>
+
+            <li>Contributed to UI/UX improvements and digital branding initiatives by creating design assets and
+              marketing materials using Canva.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="reveal">
+      <div class="section-label">What I've Built</div>
+      <h2 class="section-title">Projects</h2>
+      <div class="section-divider"></div>
+      <div class="projects-grid" id="projects-grid">
+        <div class="project-card">
+          <div class="project-name">Skilledition</div>
+          <div class="project-desc">
+            Modern educational platform developed using React.js with responsive UI,
+            REST API integration, AWS deployment, and React Bootstrap components.
+          </div>
+          <div class="project-tags">
+            <span class="project-tag">React.js</span>
+            <span class="project-tag">CSS</span>
+            <span class="project-tag">React Bootstrap</span>
+            <span class="project-tag">REST APIs</span>
+            <span class="project-tag">AWS</span>
+          </div>
+          <a href="https://skilledition.in/" target="_blank" class="project-link">
+            Visit Website →
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-name">Astonish Laws</div>
+          <div class="project-desc">
+            Professional legal services platform built with React.js featuring
+            responsive design, API integrations, and AWS hosting.
+          </div>
+          <div class="project-tags">
+            <span class="project-tag">React.js</span>
+            <span class="project-tag">CSS</span>
+            <span class="project-tag">React Bootstrap</span>
+            <span class="project-tag">REST APIs</span>
+            <span class="project-tag">AWS</span>
+          </div>
+          <a href="https://astonishlaws.com/" target="_blank" class="project-link">
+            Visit Website →
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-name">Annapurna Farms</div>
+          <div class="project-desc">
+            E-commerce platform for agricultural products developed with React.js,
+            REST APIs, and AWS infrastructure.
+          </div>
+          <div class="project-tags">
+            <span class="project-tag">React.js</span>
+            <span class="project-tag">CSS</span>
+            <span class="project-tag">React Bootstrap</span>
+            <span class="project-tag">REST APIs</span>
+            <span class="project-tag">AWS</span>
+          </div>
+          <a href="https://annapurnafarms.shop/" target="_blank" class="project-link">
+            Visit Website →
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-name">Digisphere Tech</div>
+          <div class="project-desc">
+            Corporate business website developed with HTML, CSS, Bootstrap,
+            and JavaScript focusing on performance and responsiveness.
+          </div>
+          <div class="project-tags">
+            <span class="project-tag">HTML</span>
+            <span class="project-tag">CSS</span>
+            <span class="project-tag">Bootstrap</span>
+            <span class="project-tag">JavaScript</span>
+          </div>
+          <a href="https://digispheretech.in/" target="_blank" class="project-link">
+            Visit Website →
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-name">Raghunayaka</div>
+          <div class="project-desc">
+            Business website designed and developed with HTML, CSS, Bootstrap,
+            and JavaScript with responsive layouts.
+          </div>
+          <div class="project-tags">
+            <span class="project-tag">HTML</span>
+            <span class="project-tag">CSS</span>
+            <span class="project-tag">Bootstrap</span>
+            <span class="project-tag">JavaScript</span>
+          </div>
+          <a href="https://www.raghunayaka.com/" target="_blank" class="project-link">
+            Visit Website →
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-name">Endocare Hospital</div>
+          <div class="project-desc">
+            Healthcare website built with modern responsive design principles using
+            HTML, CSS, Bootstrap, and JavaScript.
+          </div>
+          <div class="project-tags">
+            <span class="project-tag">HTML</span>
+            <span class="project-tag">CSS</span>
+            <span class="project-tag">Bootstrap</span>
+            <span class="project-tag">JavaScript</span>
+          </div>
+          <a href="https://endocarehospital.com/" target="_blank" class="project-link">
+            Visit Website →
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-name">SSLDC</div>
+          <div class="project-desc">
+            Responsive business website developed using HTML, CSS, Bootstrap,
+            and JavaScript with modern UI components.
+          </div>
+          <div class="project-tags">
+            <span class="project-tag">HTML</span>
+            <span class="project-tag">CSS</span>
+            <span class="project-tag">Bootstrap</span>
+            <span class="project-tag">JavaScript</span>
+          </div>
+          <a href="https://www.ssldc.in/" target="_blank" class="project-link">
+            Visit Website →
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-name">Surya Paints</div>
+          <div class="project-desc">
+            Corporate product showcase website created with HTML, CSS, Bootstrap,
+            and JavaScript focusing on usability and performance.
+          </div>
+          <div class="project-tags">
+            <span class="project-tag">HTML</span>
+            <span class="project-tag">CSS</span>
+            <span class="project-tag">Bootstrap</span>
+            <span class="project-tag">JavaScript</span>
+          </div>
+          <a href="https://www.suryapaints.in/" target="_blank" class="project-link">
+            Visit Website →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="reveal">
+      <div class="section-label">Academic Background</div>
+      <h2 class="section-title">Education</h2>
+      <div class="section-divider"></div>
+      <div class="edu-cards">
+        <div class="edu-card">
+          <div class="edu-icon">🎓</div>
+          <div>
+            <div class="edu-degree">MSc Information &amp; Cybersecurity</div>
+            <div class="edu-school">University in the UK</div>
+            <div class="edu-year">May 2026 — Present (Ongoing)</div>
+          </div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon">🏫</div>
+          <div>
+            <div class="edu-degree">B.Tech — Information Technology</div>
+            <div class="edu-school">India</div>
+            <div class="edu-year">Graduated 2023</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="reveal contact-inner">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's Work Together</h2>
+      <div class="section-divider" style="margin:1rem auto 2rem;"></div>
+      <p class="contact-desc">Open to frontend developer roles, freelance projects, and collaborations. Drop me a
+        message — I reply fast!</p>
+      <div class="contact-cards">
+        <a href="mailto:sitharamdevarapalli30@gmail.com" class="contact-card">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"
+            style="vertical-align:middle; margin-right:6px;">
+            <path
+              d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+          </svg>
+          sitharamdevarapalli30@gmail.com
+        </a>
+
+        <a href="https://www.linkedin.com/in/devarapalli-sitharam-8a4416305" target="_blank" class="contact-card">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"
+            style="vertical-align:middle; margin-right:6px;">
+            <path
+              d="M4.98 3.5C4.98 4.88 3.87 6 2.49 6S0 4.88 0 3.5 1.11 1 2.49 1s2.49 1.12 2.49 2.5zM0 8h5v16H0V8zm7.5 0h4.8v2.2h.1c.67-1.27 2.3-2.6 4.73-2.6C22.2 7.6 24 10.1 24 14v10h-5v-8.9c0-2.1-.04-4.8-2.93-4.8-2.94 0-3.39 2.29-3.39 4.65V24h-5V8z" />
+          </svg>
+          LinkedIn
+        </a>
+
+        <a href="https://github.com/devarapallisitharam" target="_blank" class="contact-card">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"
+            style="vertical-align:middle; margin-right:6px;">
+            <path
+              d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.15c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.67 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.17a10.9 10.9 0 0 1 5.74 0c2.19-1.48 3.15-1.17 3.15-1.17.62 1.58.23 2.75.11 3.04.73.8 1.18 1.82 1.18 3.07 0 4.4-2.69 5.38-5.25 5.66.41.35.77 1.04.77 2.1v3.11c0 .3.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+          </svg>
+          GitHub
+        </a>
+        <a href="https://instagram.com/sitharam_09" target="_blank" class="contact-card">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"
+            style="vertical-align:middle; margin-right:6px;">
+            <path
+              d="M7.75 2C4.57 2 2 4.57 2 7.75v8.5C2 19.43 4.57 22 7.75 22h8.5C19.43 22 22 19.43 22 16.25v-8.5C22 4.57 19.43 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0 1 20 7.75v8.5A3.75 3.75 0 0 1 16.25 20h-8.5A3.75 3.75 0 0 1 4 16.25v-8.5A3.75 3.75 0 0 1 7.75 4zm9.5 1a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" />
+          </svg>
+          @sitharam_09
+        </a>
+      </div>
+      <a href="https://wa.me/918309684071?text=Hello%20Devarapalli%20Sitharam." class="btn-primary"
+        style="display:inline-flex;" target="_blank">
+        Say Hello ✨
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>Designed &amp; built by <strong>Devarapalli Sitharam</strong> · 2026</p>
+  </footer>
+
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const loader = document.getElementById('loader');
+        loader.style.opacity = '0';
+        setTimeout(() => loader.remove(), 500);
+      }, 800);
+    });
+
+    const toggle = document.getElementById('theme-toggle');
+    toggle.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      toggle.textContent = isDark ? '☀️' : '🌙';
+    });
+
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('nav-links').classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('nav-links').classList.remove('open'));
+    });
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+
+    function loadProjects() {
+      const projects = [
+        {
+          name: "Skilledition",
+          desc: "Modern educational platform developed using React.js with responsive UI, REST API integration, AWS deployment, and React Bootstrap components.",
+          tags: ["React.js", "CSS", "React Bootstrap", "REST APIs", "AWS"],
+          link: "https://skilledition.in/"
+        },
+        {
+          name: "Astonish Laws",
+          desc: "Professional legal services platform built with React.js featuring responsive design, API integrations, and AWS hosting.",
+          tags: ["React.js", "CSS", "React Bootstrap", "REST APIs", "AWS"],
+          link: "https://astonishlaws.com/"
+        },
+        {
+          name: "Annapurna Farms",
+          desc: "E-commerce platform for agricultural products developed with React.js, REST APIs, and AWS infrastructure.",
+          tags: ["React.js", "CSS", "React Bootstrap", "REST APIs", "AWS"],
+          link: "https://annapurnafarms.shop/"
+        },
+        {
+          name: "Digisphere Tech",
+          desc: "Corporate business website developed with HTML, CSS, Bootstrap and JavaScript focusing on performance and responsiveness.",
+          tags: ["HTML", "CSS", "Bootstrap", "JavaScript"],
+          link: "https://digispheretech.in/"
+        },
+        {
+          name: "Raghunayaka",
+          desc: "Business website designed and developed with HTML, CSS, Bootstrap and JavaScript with responsive layouts.",
+          tags: ["HTML", "CSS", "Bootstrap", "JavaScript"],
+          link: "https://www.raghunayaka.com/"
+        },
+        {
+          name: "Endocare Hospital",
+          desc: "Healthcare website built with modern responsive design principles using HTML, CSS, Bootstrap and JavaScript.",
+          tags: ["HTML", "CSS", "Bootstrap", "JavaScript"],
+          link: "https://endocarehospital.com/"
+        },
+        {
+          name: "SSLDC",
+          desc: "Responsive business website developed using HTML, CSS, Bootstrap and JavaScript with modern UI components.",
+          tags: ["HTML", "CSS", "Bootstrap", "JavaScript"],
+          link: "https://www.ssldc.in/"
+        },
+        {
+          name: "Surya Paints",
+          desc: "Corporate product showcase website created with HTML, CSS, Bootstrap and JavaScript focusing on usability and performance.",
+          tags: ["HTML", "CSS", "Bootstrap", "JavaScript"],
+          link: "https://www.suryapaints.in/"
+        }
+      ];
+
+      const grid = document.getElementById('projects-grid');
+
+      if (!grid) return;
+
+      grid.innerHTML = '';
+
+      projects.forEach(project => {
+        const card = document.createElement('div');
+        card.className = 'project-card';
+
+        card.innerHTML = `
+      <div class="project-name">${project.name}</div>
+      <div class="project-desc">${project.desc}</div>
+      <div class="project-tags">
+        ${project.tags.map(tag =>
+          `<span class="project-tag">${tag}</span>`
+        ).join('')}
+      </div>
+      <a href="${project.link}" target="_blank" class="project-link">
+        Visit Website →
+      </a>
+    `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    loadProjects();
+
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--accent2)' : '';
+      });
+    });
+  </script>
+</body>
+
+</html>
